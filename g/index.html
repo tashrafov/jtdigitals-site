@@ -6,35 +6,41 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="referrer" content="no-referrer" />
   <title>Event photos — Evento</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <meta name="theme-color" content="#F5F4EE" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)" />
   <link rel="stylesheet" href="../styles.css" />
   <style>
-    .gallery-main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 60px; }
-    .gallery-head h1 { margin: 0 0 4px; font-size: 1.8rem; }
-    .gallery-meta { color: var(--text-dim); margin: 0 0 22px; font-size: 0.95rem; }
+    /* Gallery share page: the app's Flashbulb tokens from ../styles.css, light and dark. */
+    .gallery-main { max-width: 1100px; margin: 0 auto; padding: 16px 20px 60px; }
+    .gallery-head h1 { margin: 12px 0 8px; font-size: clamp(2rem, 5vw, 2.8rem); letter-spacing: -0.045em; }
+    .gallery-meta { display: inline-block; color: var(--text-muted); background: var(--surface-variant);
+      border-radius: 14px; padding: 5px 12px; font-size: 0.88rem; font-weight: 600; margin: 0 0 18px; }
     .gallery-actions { margin: 0 0 18px; }
-    .btn { display: inline-block; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #111;
-      font-weight: 700; border: 0; border-radius: 10px; padding: 10px 16px; cursor: pointer; font-size: 0.95rem; }
-    .btn:hover { text-decoration: none; filter: brightness(1.05); }
-    .btn.secondary { background: var(--bg-card); color: var(--text); border: 1px solid var(--border); }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
-    .grid button { padding: 0; border: 0; background: var(--bg-card); border-radius: 10px; overflow: hidden;
+    .grid button { padding: 0; border: 0; background: var(--surface-variant); border-radius: 16px; overflow: hidden;
       aspect-ratio: 1 / 1; cursor: zoom-in; }
     .grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .notice { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 28px;
-      text-align: center; color: var(--text-dim); max-width: 560px; margin: 60px auto; }
-    .notice h1 { color: var(--text); font-size: 1.4rem; margin-top: 0; }
-    .viewer { position: fixed; inset: 0; background: rgba(5, 6, 8, 0.94); display: none; z-index: 50;
-      align-items: center; justify-content: center; flex-direction: column; gap: 14px; padding: 16px; }
+    .notice { background: var(--surface); border-radius: var(--radius-card); padding: 36px 28px;
+      text-align: center; color: var(--text-muted); max-width: 560px; margin: 48px auto; }
+    .notice h1 { font-size: 1.8rem; margin: 0 0 10px; letter-spacing: -0.04em; }
+    .notice p { margin: 0; }
+    /* The viewer stays dark in both themes, like the app's photo viewer. */
+    .viewer { position: fixed; inset: 0; background: rgba(12, 12, 10, 0.96); display: none; z-index: 50;
+      align-items: center; justify-content: center; flex-direction: column; gap: 16px; padding: 16px; }
     .viewer.open { display: flex; }
-    .viewer img { max-width: 100%; max-height: calc(100vh - 120px); border-radius: 8px; }
-    .viewer-bar { display: flex; gap: 10px; align-items: center; }
-    .viewer-count { color: var(--text-dim); min-width: 70px; text-align: center; }
+    .viewer img { max-width: 100%; max-height: calc(100vh - 130px); border-radius: 12px; }
+    .viewer-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center; }
+    .viewer-count { color: #A9A698; min-width: 70px; text-align: center; font-family: var(--font-mono); }
+    .viewer .btn-secondary { background: #2A2A25; color: #F2F0E6; }
+    .viewer .btn { min-height: 48px; padding: 0 20px; }
   </style>
 </head>
 <body>
   <header>
     <div class="nav">
-      <a class="brand" href="../index.html"><span class="brand-mark"></span>Evento</a>
+      <a class="brand" href="../index.html"><img class="brand-mark" src="../logo.svg" alt="" width="34" height="34" />Evento</a>
     </div>
   </header>
 
@@ -47,7 +53,7 @@
         <p class="gallery-meta" id="gallery-meta"></p>
       </div>
       <div class="gallery-actions">
-        <button class="btn" id="download-all" type="button">Download all</button>
+        <button class="btn btn-flash" id="download-all" type="button">Download all</button>
       </div>
       <div class="grid" id="grid"></div>
     </section>
@@ -59,7 +65,7 @@
       <button class="btn secondary" id="prev" type="button" aria-label="Previous photo">‹</button>
       <span class="viewer-count" id="viewer-count"></span>
       <button class="btn secondary" id="next" type="button" aria-label="Next photo">›</button>
-      <a class="btn" id="viewer-download" href="#" rel="noopener">Download</a>
+      <a class="btn btn-flash" id="viewer-download" href="#" rel="noopener">Download</a>
       <button class="btn secondary" id="close" type="button">Close</button>
     </div>
   </div>

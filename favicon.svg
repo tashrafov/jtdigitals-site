@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" role="img" aria-label="Evento">
+  <!-- The Evento app icon: an instant print with the flash spark and the orange date-stamp dot. -->
+  <rect width="108" height="108" rx="24" fill="#FFD60A"/>
+  <g transform="rotate(-6 54 54) translate(54 54) scale(0.76) translate(-54 -54)">
+    <path d="M34,20 H74 A6,6 0 0 1 80,26 V80 A6,6 0 0 1 74,86 H34 A6,6 0 0 1 28,80 V26 A6,6 0 0 1 34,20 Z" fill="#F5F4EE"/>
+    <path d="M37,25 H71 A4,4 0 0 1 75,29 V63 A4,4 0 0 1 71,67 H37 A4,4 0 0 1 33,63 V29 A4,4 0 0 1 37,25 Z" fill="#15140F"/>
+    <path d="M54,31 C55.07,41.71 58.29,44.93 69,46 C58.29,47.07 55.07,50.29 54,61 C52.93,50.29 49.71,47.07 39,46 C49.71,44.93 52.93,41.71 54,31 Z" fill="#FFD60A"/>
+    <path d="M68,77 A3,3 0 1 0 74,77 A3,3 0 1 0 68,77 Z" fill="#FF9F0A"/>
+  </g>
+</svg>
